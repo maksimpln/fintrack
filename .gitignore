@@ -11,6 +11,7 @@ dist/
 
 # инфраструктура сервера: ключи, сертификаты, пароль basic-auth, скрипты доступа
 .scratch/
+docs/
 certs/
 certbot-www/
 frontend/.htpasswd
@@ -18,5 +19,3 @@ frontend/.htpasswd
 # мусор ОС и логи
 .DS_Store
 *.log
-
-docs/
