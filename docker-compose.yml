@@ -24,7 +24,8 @@ services:
 
   api:
     build:
-      context: ./backend
+      # Образ собирается из клона репозитория на сервере: обновление — git pull и up --build.
+      context: ./repo/backend
       target: runner
     restart: unless-stopped
     logging:
@@ -37,31 +38,18 @@ services:
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
       NODE_ENV: production
       HOST: 0.0.0.0
-      PORT: "3001"
-      CORS_ORIGIN: ${PUBLIC_ORIGIN:-http://146.103.120.133}
+      PORT: "8443"
+      # HTTPS терминирует само API: отдельного веб-сервера на хосте нет.
+      TLS_CERT: /etc/letsencrypt/live/146.103.120.133.nip.io/fullchain.pem
+      TLS_KEY: /etc/letsencrypt/live/146.103.120.133.nip.io/privkey.pem
+      CORS_ORIGIN: ${PUBLIC_ORIGIN:-https://maksimpln.github.io}
     depends_on:
       db:
         condition: service_healthy
-    expose: ["3001"]
-    networks: [internal]
-
-  # Шлюз API: фронтенд публикуется на GitHub Pages, поэтому статики здесь нет.
-  web:
-    image: nginx:1.27-alpine
-    restart: unless-stopped
-    logging:
-      driver: json-file
-      options:
-        max-size: "10m"
-        max-file: "3"
-    depends_on: [api]
     ports:
-      - "80:80"
-      - "443:443"
+      - "443:8443"
     volumes:
-      - ./deploy/nginx/api.conf:/etc/nginx/conf.d/default.conf:ro
       - ./certs:/etc/letsencrypt:ro
-      - ./certbot-www:/var/www/certbot:ro
     networks: [internal]
 
   tools:

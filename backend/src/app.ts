@@ -15,6 +15,7 @@ import { analyticsRouter } from './modules/analytics/analytics.router.js'
 import { settingsRouter } from './modules/settings/settings.router.js'
 import type { NextFunction, Request, Response } from 'express'
 import { send } from './lib/http.js'
+import { env } from './lib/env.js'
 
 /** Раздельный хостинг: пускаем только явно перечисленные адреса фронтенда. */
 function cors(req: Request, res: Response, next: NextFunction) {
@@ -32,9 +33,16 @@ function cors(req: Request, res: Response, next: NextFunction) {
   next()
 }
 
+/** HTTPS терминирует само API, поэтому HSTS ставится здесь, а не в веб-сервере. */
+function hsts(_req: Request, res: Response, next: NextFunction) {
+  if (env.isTls) res.setHeader('Strict-Transport-Security', 'max-age=31536000')
+  next()
+}
+
 export function createApp() {
   const app = express()
 
+  app.use(hsts)
   app.use(cors)
   app.use(express.json({ limit: '1mb' }))
   app.use(cookieParser())
