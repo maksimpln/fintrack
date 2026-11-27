@@ -1,0 +1,189 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.back {
+  display: block;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--f-small);
+  color: var(--text-2);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.backLink:hover {
+  color: var(--accent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-5);
+  align-items: start;
+}
+
+.bankWrap {
+  display: flex;
+  align-items: flex-start;
+}
+
+.bankWrap > div {
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-0);
+}
+
+.cardFlex {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.listBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.ops {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.opRow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  height: 64px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text);
+  transition: transform var(--dur-base) var(--ease),
+    background var(--dur-base) var(--ease),
+    box-shadow var(--dur-base) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.opRow:last-child {
+  border-bottom: none;
+}
+
+.opRow:hover {
+  transform: translateY(-2px);
+  background: var(--surface-2);
+}
+
+.opText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.opName {
+  font-size: var(--f-row);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.opSub {
+  font-size: var(--f-small);
+  color: var(--text-2);
+}
+
+.opAmount {
+  font-size: var(--f-row);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.opAmount.negative {
+  color: var(--danger);
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4) 0;
+  color: var(--text-2);
+  font-size: var(--f-body);
+}
+
+.emptyIcon {
+  color: var(--text-3);
+  flex: none;
+}
+
+.showMore {
+  margin-top: var(--sp-4);
+}
+
+.kv {
+  display: flex;
+  flex-direction: column;
+}
+
+.kvRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: var(--f-body);
+}
+
+.kvRow:last-child {
+  border-bottom: none;
+}
+
+.kvLabel {
+  color: var(--text-2);
+}
+
+.kvValue {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+@media (min-width: 900px) {
+  .bankWrap {
+    position: sticky;
+    top: var(--sp-6);
+  }
+  .grid {
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  }
+}
+
+/* ---------- мобильный макет: карта сверху, операции списком ---------- */
+@media (max-width: 640px) {
+  .page { gap: 12px; }
+  .back { display: none; }
+  .grid { gap: 12px; }
+  .opRow { height: 58px; gap: 10px; }
+  .opName { font-size: 13px; }
+  .opSub { font-size: 11.5px; }
+  .opAmount { font-size: 13px; white-space: nowrap; }
+  /* в макете траты — чёрные */
+  .opAmount.negative { color: var(--text); }
+  .showMore { margin-top: 10px; }
+}

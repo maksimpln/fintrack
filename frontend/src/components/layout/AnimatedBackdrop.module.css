@@ -1,0 +1,67 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, var(--border-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-soft) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(120% 90% at 50% 0%, #000 35%, transparent 78%);
+  opacity: .42;
+}
+
+/* медленные световые пятна */
+.blob {
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+}
+.blobAccent {
+  top: -240px;
+  left: 12%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 68%);
+  animation: floatA var(--dur-ambient) ease-in-out infinite alternate;
+}
+.blobBrand {
+  right: -160px;
+  bottom: -280px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--brand) 7%, transparent) 0%, transparent 68%);
+  animation: floatB calc(var(--dur-ambient) * 1.4) ease-in-out infinite alternate;
+}
+
+@keyframes floatA {
+  from { transform: translate3d(-40px, -20px, 0) scale(1); }
+  to   { transform: translate3d(60px, 40px, 0) scale(1.12); }
+}
+@keyframes floatB {
+  from { transform: translate3d(20px, 30px, 0) scale(1.05); }
+  to   { transform: translate3d(-50px, -30px, 0) scale(1); }
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.flowA { animation: dashA 18s linear infinite; }
+.flowB { animation: dashB 26s linear infinite; }
+
+@keyframes dashA {
+  from { stroke-dashoffset: 1120; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes dashB {
+  from { stroke-dashoffset: 1280; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* На мобильных фон макета чистый — фактуру и пятна не показываем */
+@media (max-width: 640px) {
+  .backdrop { display: none; }
+}

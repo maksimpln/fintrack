@@ -1,0 +1,8 @@
+.badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; font-weight: 700; letter-spacing: .02em; line-height: 1;
+}
+.badge[data-tone='ink'] { background: var(--ink); color: var(--text-inverse); }
+.badge[data-tone='brand'] { background: #DCFCE7; color: #15803D; }
+.badge[data-tone='accent'] { background: var(--accent-soft); color: var(--accent-deep); }
+.badge[data-tone='muted'] { background: var(--surface-3); color: #52525B; }

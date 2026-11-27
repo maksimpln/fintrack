@@ -1,0 +1,54 @@
+/* Общие блоки внутренних экранов */
+.hero { background: var(--surface); border: 1px solid var(--border); padding: 24px; }
+.heroInk { background: var(--ink); color: var(--text-inverse); border-color: var(--ink); }
+.heroTop { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.heroSum { font-size: 38px; font-weight: 700; letter-spacing: -.03em; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.heroMeta { font-size: 11.5px; color: var(--text-2); margin-top: 10px; }
+.heroActions { display: flex; gap: 8px; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+.catCard { border: 1px solid var(--border); background: var(--surface); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.catTop { display: flex; align-items: center; gap: 10px; }
+.catName { font-size: 13.5px; font-weight: 600; flex: 1; }
+.catPct { font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.catFoot { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+.kv { display: flex; flex-direction: column; }
+.kvRow { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border-soft); font-size: 12.5px; }
+.kvRow:last-child { border-bottom: none; }
+.kvLabel { color: var(--text-2); }
+.kvValue { font-weight: 600; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 6px; }
+
+.listRow { display: flex; align-items: center; gap: 14px; height: 64px; border-bottom: 1px solid var(--border-soft); }
+.listRow:last-child { border-bottom: none; }
+.listMain { flex: 1; min-width: 0; }
+.listTitle { font-size: 13.5px; font-weight: 600; }
+.listSub { font-size: 11.5px; color: var(--text-2); margin-top: 2px; }
+.listAmount { font-size: 13.5px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.listAmount.neg { color: var(--danger); }
+
+.tableHead { display: grid; gap: 16px; padding: 12px 4px; border-bottom: 1px solid var(--border); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); font-weight: 600; }
+.tableRow { display: grid; gap: 16px; align-items: center; width: 100%; text-align: left; min-height: 60px; padding: 10px 4px; border-bottom: 1px solid var(--border-soft); }
+.tableRow:hover { background: var(--surface-2); }
+
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+
+@media (max-width: 900px) {
+  .grid3, .grid4 { grid-template-columns: 1fr 1fr; }
+  .grid2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .grid3, .grid4 { grid-template-columns: 1fr; }
+  .heroSum { font-size: 30px; }
+
+  /* мобильный макет: сумма и действия шапки — по центру, друг под другом */
+  .heroTop { flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+  .heroSum { font-size: 32px; margin-top: 4px; }
+  .heroActions { width: 100%; }
+  .heroActions > * { flex: 1; }
+  .hero { padding: 16px; }
+}

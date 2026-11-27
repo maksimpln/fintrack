@@ -1,0 +1,22 @@
+# зависимости и сборка
+node_modules/
+dist/
+.npm-cache/
+.cache/
+*.tsbuildinfo
+
+# локальное окружение и секреты: попадает только .env.example
+.env
+.env.local
+
+# инфраструктура сервера: ключи, сертификаты, пароль basic-auth, скрипты доступа
+.scratch/
+certs/
+certbot-www/
+frontend/.htpasswd
+
+# мусор ОС и логи
+.DS_Store
+*.log
+
+docs/

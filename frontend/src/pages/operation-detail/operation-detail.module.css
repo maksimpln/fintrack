@@ -1,0 +1,87 @@
+.back { margin-bottom: 16px; }
+.backLink { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); }
+.backLink:hover { color: var(--ink); }
+.grid { display: grid; grid-template-columns: 420px 1fr; gap: 20px; align-items: start; }
+.amountHead { display: flex; gap: 16px; align-items: flex-start; }
+.amount { font-size: 34px; font-weight: 700; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.merchant { font-size: 13.5px; font-weight: 600; margin-top: 4px; }
+.statusRow { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.statusNote { font-size: 11.5px; color: var(--text-3); }
+.actions { display: flex; flex-direction: column; gap: 8px; margin-top: 24px; }
+.kv { display: flex; flex-direction: column; }
+.kv > div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--border-soft); }
+.kv dt { font-size: 12.5px; color: var(--text-2); }
+.kv dd { font-size: 12.5px; font-weight: 600; text-align: right; }
+.mono { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--text-3); }
+.similar { margin-top: 24px; }
+.simRow { display: flex; align-items: center; gap: 12px; height: 58px; border-top: 1px solid var(--border-soft); }
+.simText { flex: 1; }
+.simTitle { font-size: 13px; font-weight: 600; }
+.simSub { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+.simAmount { font-size: 13px; font-weight: 650; }
+.notFound { padding: 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.nfTitle { font-size: 16px; font-weight: 650; }
+.nfText { font-size: 12.5px; color: var(--text-2); margin-bottom: 6px; }
+
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- мобильный макет: центрированная карточка суммы и две кнопки ---------- */
+@media (max-width: 640px) {
+  .back {
+    display: none;
+  }
+  .grid {
+    gap: 12px;
+  }
+
+  .amountHead {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+  .amount {
+    font-size: 34px;
+  }
+  .merchant {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  .statusRow {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  /* «Повторить» в макете нет — оставляем две основные кнопки */
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .actions > :nth-child(2) {
+    display: none;
+  }
+
+  /* заголовок второй карточки в макете не показан */
+  .grid > section:nth-child(2) > header {
+    display: none;
+  }
+  .kv > div {
+    padding: 11px 0;
+  }
+  .kv > div:nth-child(n + 5) {
+    display: none;
+  }
+  .kv dt,
+  .kv dd {
+    font-size: 12px;
+  }
+  .similar {
+    display: none;
+  }
+}

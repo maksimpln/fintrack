@@ -1,0 +1,280 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AccountType {
+  card
+  cash
+  savings
+}
+
+enum CategoryKind {
+  expense
+  income
+}
+
+enum OperationKind {
+  expense
+  income
+}
+
+enum OperationStatus {
+  done
+  pending
+}
+
+enum SubscriptionStatus {
+  active
+  paused
+}
+
+enum NotificationType {
+  operation
+  goal
+  budget
+  system
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  name         String
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  sessions      Session[]
+  settings      Settings?
+  accounts      Account[]
+  categories    Category[]
+  operations    Operation[]
+  transfers     Transfer[]
+  budgets       Budget[]
+  goals         Goal[]
+  subscriptions Subscription[]
+  notifications Notification[]
+  cashback      CashbackEntry[]
+
+  @@map("users")
+}
+
+model Session {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  refreshHash String   @map("refresh_hash")
+  expiresAt   DateTime @map("expires_at")
+  userAgent   String?  @map("user_agent")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model Settings {
+  userId       String   @id @map("user_id") @db.Uuid
+  currency     String   @default("RUB")
+  monthlyLimit BigInt   @default(0) @map("monthly_limit")
+  monthStartDay Int     @default(1) @map("month_start_day")
+  theme        String   @default("light")
+  notifications Json    @default("{}")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("settings")
+}
+
+model Account {
+  id       String      @id @default(uuid()) @db.Uuid
+  userId   String      @map("user_id") @db.Uuid
+  type     AccountType
+  name     String
+  bank     String?
+  last4    String?
+  balance  BigInt      @default(0)
+  isFrozen Boolean     @default(false) @map("is_frozen")
+  createdAt DateTime   @default(now()) @map("created_at")
+
+  user          User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  operations    Operation[]
+  transfersFrom Transfer[]         @relation("fromAccount")
+  transfersTo   Transfer[]         @relation("toAccount")
+  contributions GoalContribution[]
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+model Category {
+  id       String       @id @default(uuid()) @db.Uuid
+  userId   String       @map("user_id") @db.Uuid
+  name     String
+  icon     String       @default("wallet")
+  color    String?
+  kind     CategoryKind
+  isSystem Boolean      @default(false) @map("is_system")
+
+  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  operations   Operation[]
+  budgetItems  BudgetItem[]
+  cashback     CashbackEntry[]
+
+  @@index([userId])
+  @@map("categories")
+}
+
+model Operation {
+  id         String          @id @default(uuid()) @db.Uuid
+  userId     String          @map("user_id") @db.Uuid
+  accountId  String          @map("account_id") @db.Uuid
+  categoryId String?         @map("category_id") @db.Uuid
+  kind       OperationKind
+  amount     BigInt
+  occurredAt DateTime        @map("occurred_at")
+  merchant   String
+  note       String?
+  status     OperationStatus @default(done)
+  transferId String?         @map("transfer_id") @db.Uuid
+  createdAt  DateTime        @default(now()) @map("created_at")
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  account  Account   @relation(fields: [accountId], references: [id])
+  category Category? @relation(fields: [categoryId], references: [id])
+  transfer Transfer? @relation(fields: [transferId], references: [id])
+
+  @@index([userId, occurredAt])
+  @@index([userId, categoryId])
+  @@map("operations")
+}
+
+model Transfer {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @map("user_id") @db.Uuid
+  fromAccountId  String   @map("from_account_id") @db.Uuid
+  toAccountId    String   @map("to_account_id") @db.Uuid
+  amount         BigInt
+  fee            BigInt   @default(0)
+  idempotencyKey String   @unique @map("idempotency_key")
+  comment        String?
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fromAccount Account     @relation("fromAccount", fields: [fromAccountId], references: [id])
+  toAccount   Account     @relation("toAccount", fields: [toAccountId], references: [id])
+  operations  Operation[]
+
+  @@index([userId])
+  @@map("transfers")
+}
+
+model Budget {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  periodStart DateTime @map("period_start") @db.Date
+  periodEnd   DateTime @map("period_end") @db.Date
+  totalLimit  BigInt   @map("total_limit")
+
+  user  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items BudgetItem[]
+
+  @@unique([userId, periodStart])
+  @@map("budgets")
+}
+
+model BudgetItem {
+  id          String @id @default(uuid()) @db.Uuid
+  budgetId    String @map("budget_id") @db.Uuid
+  categoryId  String @map("category_id") @db.Uuid
+  limitAmount BigInt @map("limit_amount")
+
+  budget   Budget   @relation(fields: [budgetId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id])
+
+  @@unique([budgetId, categoryId])
+  @@map("budget_items")
+}
+
+model Goal {
+  id           String    @id @default(uuid()) @db.Uuid
+  userId       String    @map("user_id") @db.Uuid
+  name         String
+  icon         String    @default("target")
+  color        String?
+  targetAmount BigInt    @map("target_amount")
+  savedAmount  BigInt    @default(0) @map("saved_amount")
+  deadline     DateTime? @db.Date
+  autoMonthly  BigInt    @default(0) @map("auto_monthly")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  user          User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  contributions GoalContribution[]
+
+  @@index([userId])
+  @@map("goals")
+}
+
+model GoalContribution {
+  id         String   @id @default(uuid()) @db.Uuid
+  goalId     String   @map("goal_id") @db.Uuid
+  accountId  String?  @map("account_id") @db.Uuid
+  amount     BigInt
+  occurredAt DateTime @map("occurred_at")
+
+  goal    Goal     @relation(fields: [goalId], references: [id], onDelete: Cascade)
+  account Account? @relation(fields: [accountId], references: [id])
+
+  @@index([goalId])
+  @@map("goal_contributions")
+}
+
+model Subscription {
+  id           String             @id @default(uuid()) @db.Uuid
+  userId       String             @map("user_id") @db.Uuid
+  name         String
+  amount       BigInt
+  period       String             @default("month")
+  nextChargeAt DateTime           @map("next_charge_at") @db.Date
+  status       SubscriptionStatus @default(active)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("subscriptions")
+}
+
+model Notification {
+  id        String           @id @default(uuid()) @db.Uuid
+  userId    String           @map("user_id") @db.Uuid
+  type      NotificationType
+  title     String
+  body      String
+  isRead    Boolean          @default(false) @map("is_read")
+  payload   Json?
+  createdAt DateTime         @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+  @@map("notifications")
+}
+
+model CashbackEntry {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String   @map("user_id") @db.Uuid
+  operationId String?  @map("operation_id") @db.Uuid
+  categoryId  String?  @map("category_id") @db.Uuid
+  amount      BigInt
+  rate        Int      @default(1)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category Category? @relation(fields: [categoryId], references: [id])
+
+  @@index([userId])
+  @@map("cashback_entries")
+}

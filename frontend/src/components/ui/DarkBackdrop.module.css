@@ -1,0 +1,60 @@
+.wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .045) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .045) 0 1px, transparent 1px 40px);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 96%);
+  animation: gridDrift var(--dur-ambient) linear infinite;
+}
+
+.glow {
+  position: absolute;
+  top: -260px;
+  right: -220px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(30px);
+  animation: glowPulse 9s ease-in-out infinite alternate;
+}
+.accent {
+  background: radial-gradient(circle at center,
+    color-mix(in srgb, var(--accent) 20%, transparent) 0%,
+    transparent 66%);
+}
+.brand {
+  background: radial-gradient(circle at center,
+    color-mix(in srgb, var(--brand) 18%, transparent) 0%,
+    transparent 66%);
+}
+
+.line {
+  position: absolute;
+  left: -4%;
+  bottom: -8%;
+  width: 108%;
+  height: 70%;
+}
+.dash { animation: lineRun 16s linear infinite; }
+
+@keyframes gridDrift {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 40px 40px, 40px 40px; }
+}
+@keyframes glowPulse {
+  from { transform: scale(1); opacity: .85; }
+  to   { transform: scale(1.1); opacity: 1; }
+}
+@keyframes lineRun {
+  from { stroke-dashoffset: 1490; }
+  to   { stroke-dashoffset: 0; }
+}

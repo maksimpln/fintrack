@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: balans-pg
+    environment:
+      POSTGRES_USER: balans
+      POSTGRES_PASSWORD: balans
+      POSTGRES_DB: balans
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - balans-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U balans -d balans"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  balans-pg:

@@ -1,0 +1,96 @@
+/* Шапка карточки: заголовок + действие, как в макете s-notifications */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.headTitle { font-size: var(--f-title); font-weight: 650; letter-spacing: -.01em; }
+
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+/* активный чип не должен терять текст на ховере: правило примитивов сильнее .chipOn */
+.filters button[aria-pressed="true"]:hover { color: var(--text-inverse); }
+
+/* Список: один список внутри карточки, строки 72 px с разделителем */
+.list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 72px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border-soft);
+  transition: background var(--dur-fast) var(--ease);
+}
+.item:last-child { border-bottom: none; }
+.item:hover { background: var(--surface-2); }
+
+/* Плитка типа: 40×40, лёгкая подложка по типу уведомления */
+.tile { width: 40px; height: 40px; display: grid; place-items: center; flex: none; }
+.tile_operation { background: var(--accent-soft); color: var(--accent); }
+.tile_budget { background: var(--warning-soft); color: #B45309; }
+.tile_goal { background: color-mix(in srgb, var(--success) 10%, transparent); color: var(--success); }
+.tile_system { background: var(--surface-3); color: var(--text-2); }
+
+.itemMain { flex: 1; min-width: 0; }
+.itemTitle {
+  font-size: 13.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.itemSub {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.time { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; flex: none; }
+.dot { width: 8px; height: 8px; background: var(--accent); flex: none; }
+/* прочитанное держит место точки, чтобы время не съезжало */
+.dotRead { visibility: hidden; }
+
+/* Рельс: переключатели тем уведомлений */
+.settingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 58px;
+  font-size: 13.5px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.settingRow:last-child { border-bottom: none; }
+.switch {
+  width: 44px;
+  height: 24px;
+  padding: 2px;
+  border: 1px solid var(--border-2);
+  background: var(--surface-3);
+  flex: none;
+  transition: background .16s var(--ease), border-color .16s var(--ease);
+}
+.switchOn { background: var(--accent); border-color: var(--accent); }
+.switch:disabled { opacity: .5; cursor: progress; }
+.knob { display: block; width: 18px; height: 18px; background: var(--surface); transition: transform .16s var(--ease); }
+.switchOn .knob { transform: translateX(20px); }
+
+/* ---------- мобильный макет: компактные строки, фильтры в строку ---------- */
+@media (max-width: 640px) {
+  .head { margin-bottom: 12px; gap: 10px; }
+  .headTitle { font-size: 15px; }
+  .filters { gap: 6px; margin-bottom: 14px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters > * { flex: none; }
+  .item { height: 64px; padding: 0; gap: 10px; }
+  .tile { width: 36px; height: 36px; }
+  .itemTitle { font-size: 13px; }
+  .itemSub { font-size: 11.5px; }
+  .time { font-size: 11px; }
+  .dot { width: 7px; height: 7px; }
+}
