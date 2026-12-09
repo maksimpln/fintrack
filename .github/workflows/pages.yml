@@ -38,7 +38,9 @@ jobs:
         working-directory: frontend
         env:
           VITE_BASE: /fintrack/
-          VITE_API_BASE: https://89.110.70.208.nip.io:8443/api/v1
+          # адрес API можно переопределить переменной репозитория API_BASE,
+          # не меняя код: Settings → Secrets and variables → Actions → Variables
+          VITE_API_BASE: ${{ vars.API_BASE || 'https://89.110.70.208.nip.io:8443/api/v1' }}
           VITE_MOCK: '0'
         run: npm run build
 
