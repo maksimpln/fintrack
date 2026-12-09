@@ -40,8 +40,8 @@ services:
       HOST: 0.0.0.0
       PORT: "8443"
       # HTTPS терминирует само API: отдельного веб-сервера на хосте нет.
-      TLS_CERT: /etc/letsencrypt/live/146.103.120.133.nip.io/fullchain.pem
-      TLS_KEY: /etc/letsencrypt/live/146.103.120.133.nip.io/privkey.pem
+      TLS_CERT: /etc/letsencrypt/live/89.110.70.208.nip.io/fullchain.pem
+      TLS_KEY: /etc/letsencrypt/live/89.110.70.208.nip.io/privkey.pem
       CORS_ORIGIN: ${PUBLIC_ORIGIN:-https://maksimpln.github.io}
     depends_on:
       db:
