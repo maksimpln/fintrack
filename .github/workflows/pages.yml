@@ -38,7 +38,7 @@ jobs:
         working-directory: frontend
         env:
           VITE_BASE: /fintrack/
-          VITE_API_BASE: https://89.110.70.208.nip.io/api/v1
+          VITE_API_BASE: https://146.103.120.133.nip.io/api/v1
           VITE_MOCK: '0'
         run: npm run build
 
