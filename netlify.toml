@@ -1,8 +1,7 @@
 [build]
-  base = "backend"
-  command = "npx prisma generate && npm run build"
-  publish = "public"
-  functions = "netlify/functions"
+  command = "cd backend && npx prisma generate && npm run build"
+  publish = "backend/public"
+  functions = "backend/netlify/functions"
 
 [functions]
   node_bundler = "esbuild"
