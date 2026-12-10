@@ -1,6 +1,6 @@
 [build]
   base = "backend"
-  command = "npm ci && npx prisma generate && npm run build"
+  command = "npx prisma generate && npm run build"
   publish = "public"
   functions = "netlify/functions"
 
