@@ -1,0 +1,15 @@
+[build]
+  base = "backend"
+  command = "npm ci && npx prisma generate && npm run build"
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+  # Prisma нельзя бандлить: клиенту нужен движок запросов рядом с собой
+  external_node_modules = ["@prisma/client", ".prisma", "serverless-http"]
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
