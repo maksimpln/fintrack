@@ -12,7 +12,7 @@
 | Фронтенд | React 19, TypeScript, Vite, React Router 7, CSS Modules |
 | Состояние | Context API (авторизация, настройки, фильтры, уведомления) |
 | Бэкенд | Node.js, Express, Prisma 6, PostgreSQL 17, JWT + refresh-сессии |
-| Публикация | Интерфейс — GitHub Pages, API и база — VPS Ubuntu 24.04, Docker Compose, certbot |
+| Публикация | Интерфейс — GitHub Pages, API и база — Netlify (Functions + Database) |
 
 ## Запуск
 
