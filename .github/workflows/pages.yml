@@ -33,15 +33,12 @@ jobs:
         working-directory: frontend
         run: npm ci
 
-      # API живёт на VPS: фронтенд с Pages ходит к нему по абсолютному адресу.
+      # Приложение полностью клиентское: данные живут в памяти браузера,
+      # сетевых адресов в сборке нет.
       - name: Сборка под подкаталог /fintrack/
         working-directory: frontend
         env:
           VITE_BASE: /fintrack/
-          # адрес API можно переопределить переменной репозитория API_BASE,
-          # не меняя код: Settings → Secrets and variables → Actions → Variables
-          VITE_API_BASE: ${{ vars.API_BASE || 'https://fintrack-api-maksimpln.netlify.app/api/v1' }}
-          VITE_MOCK: '0'
         run: npm run build
 
       # Pages не умеет переписывать маршруты на index.html: роль фолбэка играет 404.html.

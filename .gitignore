@@ -5,20 +5,14 @@ dist/
 .cache/
 *.tsbuildinfo
 
-# локальное окружение и секреты: попадает только .env.example
+# локальное окружение и секреты
 .env
 .env.local
 
-# инфраструктура сервера: ключи, сертификаты, пароль basic-auth, скрипты доступа
+# рабочие материалы: черновики, скриншоты, документы
 .scratch/
 docs/
-certs/
-certbot-www/
-frontend/.htpasswd
 
 # мусор ОС и логи
 .DS_Store
 *.log
-
-# Local Netlify folder
-.netlify
