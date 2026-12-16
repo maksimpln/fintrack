@@ -1,0 +1,112 @@
+/* ---------- hero «Начислено за месяц»: сетку и свечение даёт DarkBackdrop ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 180px;
+  padding: var(--sp-8);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: var(--text-inverse);
+}
+.heroContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+.heroMain { display: flex; flex-direction: column; }
+.heroLabel {
+  font-size: var(--f-label);
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--text-inverse-2);
+}
+.heroSum {
+  margin-top: var(--sp-2);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-inverse);
+}
+/* Токена --text-inverse-3 в tokens.css нет — примечание берёт ближайший обратный тон. */
+.heroNote { margin-top: var(--sp-3); font-size: var(--f-body); color: var(--text-inverse-2); }
+.heroFoot { margin-top: auto; font-size: var(--f-small); color: var(--text-inverse-2); }
+
+.cash { font-size: 12.5px; font-weight: 650; color: var(--accent); }
+.sub { font-size: var(--f-small); color: var(--text-2); margin: -6px 0 12px; }
+/* Подпись рядом с заголовком карточки графика: отдельной строкой она съедает высоту. */
+.headHint {
+  margin-left: var(--sp-2);
+  font-size: var(--f-small);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--text-2);
+}
+
+/* ---------- линейный график: сетка, ось, линия, точки ---------- */
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Внутри viewBox сверху запас под значения, снизу — под месяцы. Отрицательные поля
+     не дают этому запасу складываться с отступом заголовка и паддингом карточки. */
+  margin: -12px 0 -10px;
+}
+.grid { stroke: var(--border-soft); stroke-width: 1; }
+.axis { font-size: 10.5px; fill: var(--text-3); font-variant-numeric: tabular-nums; }
+
+.line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawLine var(--dur-chart) var(--ease-out) forwards;
+}
+@keyframes drawLine { to { stroke-dashoffset: 0; } }
+
+.dot {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dotIn var(--dur-base) var(--ease-out) calc(var(--dur-chart) * .5 + var(--i, 0) * 60ms) forwards;
+}
+@keyframes dotIn {
+  from { opacity: 0; transform: scale(.3); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.value {
+  font-size: 11px;
+  fill: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  animation: fadeIn var(--dur-base) var(--ease-out) calc(var(--dur-chart) * .6 + var(--i, 0) * 60ms) forwards;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+
+.month { font-size: 10.5px; fill: var(--text-3); }
+
+@media (max-width: 640px) {
+  .hero { padding: var(--sp-6); }
+  .heroSum { font-size: 40px; }
+}
+
+/* ---------- мобильный макет: компактная тёмная шапка и строки начислений ---------- */
+@media (max-width: 640px) {
+  .hero { padding: 16px; }
+  .heroSum { font-size: 40px; }
+  .heroNote { font-size: 11.5px; margin-top: 10px; }
+  .heroFoot { font-size: 11px; margin-top: 14px; }
+  .sub { font-size: 11.5px; }
+  .cash { font-size: 13px; white-space: nowrap; }
+}

@@ -1,0 +1,55 @@
+.form { display: flex; flex-direction: column; gap: 16px; }
+.tabs { display: flex; border: 1px solid var(--border-2); }
+.tab { flex: 1; height: 44px; font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+.tabOn { background: var(--accent); color: #fff; }
+
+.amountBox {
+  border: 1px solid var(--border-2); padding: 22px 16px 14px;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 8px;
+  position: relative;
+}
+.amountError { border-color: var(--danger); }
+.amountInput {
+  border: none; outline: none; background: none; text-align: right;
+  font-size: 42px; font-weight: 700; letter-spacing: -.03em;
+  width: auto; max-width: 320px; font-variant-numeric: tabular-nums;
+}
+.currency { font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+.amountHint { flex-basis: 100%; text-align: center; font-size: 11.5px; color: var(--text-2); margin-top: 6px; }
+
+.field { display: flex; flex-direction: column; gap: 8px; }
+.label { font-size: 12px; font-weight: 600; color: var(--text-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.err { font-size: 11.5px; color: var(--danger); }
+.row2 { display: flex; gap: 16px; }
+.row2 > *:first-child { flex: 1; }
+.select {
+  height: 46px; border: 1px solid var(--border-2); background: var(--surface);
+  padding: 0 12px; font-size: 13px; outline: none; width: 100%;
+}
+.select:focus { border-color: var(--ink); }
+.inputWrap {
+  height: 46px; border: 1px solid var(--border-2); display: flex; align-items: center; gap: 8px;
+  padding: 0 12px; color: var(--text-3);
+}
+.inputWrap input { border: none; outline: none; width: 100%; font-size: 13px; background: none; }
+
+@media (max-width: 640px) {
+  .row2 { flex-direction: column; }
+  .row2 > *:last-child { max-width: none; }
+}
+
+.chipIcon { display: inline-flex; align-items: center; margin-right: 6px; color: var(--text-2); }
+.chipOn .chipIcon { color: #fff; }
+
+/* ---------- мобильный макет: табы на всю ширину и крупная сумма ---------- */
+@media (max-width: 640px) {
+  .form { gap: 14px; }
+  .tab { height: 42px; font-size: 12px; }
+  .amountBox { padding: 16px 12px 12px; }
+  .amountInput { font-size: 38px; text-align: right; width: 220px; max-width: none; }
+  .currency { font-size: 26px; }
+  .chips { gap: 6px; }
+  .chips > * { flex: 1 1 calc(50% - 3px); justify-content: flex-start; }
+  .select, .inputWrap { height: 44px; }
+}

@@ -1,0 +1,28 @@
+.bar {
+  display: none;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  background: var(--surface); border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tab {
+  flex: 1; height: 58px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px;
+  font-size: 10px; letter-spacing: .01em; color: var(--text-3);
+}
+.tabOn { color: var(--accent); font-weight: 600; }
+
+@media (max-width: 1023px) {
+  .bar { display: flex; align-items: stretch; }
+}
+
+/* Мобильный макет: активная вкладка — чёрный блок во всю высоту таб-бара */
+@media (max-width: 640px) {
+  .bar { border-top: 1px solid var(--border-2); }
+  .tab {
+    height: 62px; gap: 6px; color: var(--ink);
+    font-size: 9px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase;
+    padding: 0 4px;
+  }
+  .tabOn { background: var(--ink); color: var(--text-inverse); }
+  .tabOn:hover { color: var(--text-inverse); }
+}

@@ -1,0 +1,104 @@
+@import './fonts.css';
+@import './tokens.css';
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root { height: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: var(--f-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'ss01' 1, 'cv11' 1;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: none; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.label {
+  font-size: var(--f-label);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  font-weight: 600;
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* маска карты: разрядка как на пластике */
+.mask {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .12em;
+}
+
+/* входные анимации — добавлять к блокам при первом рендере */
+.enter {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: enter var(--dur-slow) var(--ease) forwards;
+}
+.enter-1 { animation-delay: calc(var(--stagger) * 1); }
+.enter-2 { animation-delay: calc(var(--stagger) * 2); }
+.enter-3 { animation-delay: calc(var(--stagger) * 3); }
+.enter-4 { animation-delay: calc(var(--stagger) * 4); }
+.enter-5 { animation-delay: calc(var(--stagger) * 5); }
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* плавные наведения для карточек и строк */
+.lift {
+  transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(39, 39, 42, .06);
+}
+
+::selection { background: var(--accent); color: #fff; }
+
+/* плоские строки данных: без вложенных карточек, серый hover, divide */
+.dataRow {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-height: 64px;
+  padding: 0 var(--sp-3);
+  border-bottom: 1px solid var(--border-soft);
+  transition: background var(--dur-fast) var(--ease);
+}
+.dataRow:hover { background: var(--surface-2); }
+.dataRow:last-child { border-bottom: none; }
+
+/* Мобильный макет: светло-серая подложка, карточки — белые */
+@media (max-width: 640px) {
+  body { background: var(--surface-3); }
+}
+
+/* уважаем настройку «меньше движения» */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,169 @@
+.page { display: grid; grid-template-columns: 800px 1fr; min-height: 100vh; background: var(--bg); }
+.promo {
+  border-right: 1px solid var(--border);
+  padding: 56px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--surface-2);
+}
+.logo { display: flex; align-items: center; gap: 12px; }
+
+.mark { width: 36px; height: 36px; background: var(--ink); color: var(--brand); display: grid; place-items: center; }
+.promoBody { padding: 24px 0 0; }
+.h1 { font-size: 54px; line-height: 1.04; letter-spacing: -.035em; font-weight: 700; }
+.lead { margin-top: 20px; font-size: 15px; line-height: 1.6; color: var(--text-2); max-width: 520px; }
+
+.art { display: flex; align-items: center; gap: 28px; margin-top: 36px; }
+.card {
+  width: 300px; height: 180px; background: var(--ink); color: var(--text-inverse);
+  padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.cardTop { display: flex; align-items: center; justify-content: space-between; }
+.cardBrand { font-size: 13px; font-weight: 700; letter-spacing: .16em; }
+.cardChip { font-size: 10px; font-weight: 600; background: #3F3F46; color: var(--text-inverse); padding: 5px 9px; }
+.cardNum { font-size: 18px; letter-spacing: .12em; }
+.cardBottom { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-inverse-2); letter-spacing: .06em; }
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 104px; }
+.bars i { width: 18px; display: block; }
+
+.benefits { margin-top: 40px; display: flex; flex-direction: column; gap: 18px; }
+.benefit { display: flex; gap: 14px; align-items: center; }
+.benefitIcon { width: 36px; height: 36px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+.benefitTitle { font-size: 13.5px; font-weight: 600; }
+.benefitText { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+.copy { font-size: 11.5px; color: var(--text-3); }
+
+.auth { display: flex; align-items: center; justify-content: center; padding: 56px; }
+.form { width: 420px; display: flex; flex-direction: column; gap: 20px; }
+.formTitle { font-size: 28px; font-weight: 650; letter-spacing: -.025em; }
+.formLead { font-size: 13px; color: var(--text-2); margin-top: 8px; }
+.tabs { display: flex; border: 1px solid var(--border-2); }
+.tab { flex: 1; height: 44px; font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+.tabOn { background: var(--surface-3); color: var(--text); }
+.input {
+  height: 52px; padding: 0 14px; border: 1px solid var(--border-2);
+  background: var(--surface); font-size: 13.5px; outline: none; width: 100%;
+}
+.input:focus { border-color: var(--ink); }
+.hintRow { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-2); }
+.linkBtn { color: var(--ink); font-size: 12px; font-weight: 600; }
+.linkBtn:hover { color: var(--accent); }
+.formError { font-size: 12.5px; color: var(--danger); background: #FEF2F2; padding: 10px 12px; }
+.terms { font-size: 11.5px; color: var(--text-3); text-align: center; line-height: 1.5; }
+
+@media (max-width: 1100px) {
+  .page { grid-template-columns: 1fr; }
+  .promo { border-right: none; border-bottom: 1px solid var(--border); padding: 32px; }
+  .auth { padding: 40px 24px; }
+  .h1 { font-size: 38px; }
+  .form { width: 100%; max-width: 420px; }
+}
+
+/* ---------- мобильный макет: промо-экран и форма вторым шагом ---------- */
+.artRight { display: flex; align-items: flex-end; gap: 10px; }
+.currencyTile { display: none; }
+.mobileCta { display: none; }
+.mobileBack { display: none; }
+.accentDash { display: none; }
+
+@media (max-width: 640px) {
+  .page { display: flex; flex-direction: column; min-height: 100dvh; }
+  .promo {
+    flex: 1;
+    border: none;
+    background: var(--surface);
+    padding: 28px 16px 24px;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    gap: 0;
+  }
+  .logo { justify-content: center; }
+  .promoBody { padding: 0; display: flex; flex-direction: column; align-items: center; flex: 1; }
+
+  /* верхняя половина: только карта со шкалой, без маркетинговых блоков */
+  .benefits { display: none; }
+  .lead { font-size: 12.5px; line-height: 1.5; max-width: 320px; margin-top: 12px; }
+
+  .art {
+    order: -1;
+    margin: 56px 0 0;
+    gap: 14px;
+    align-items: flex-end;
+  }
+  .card {
+    width: 232px;
+    height: 144px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .cardBrand { font-size: 12px; color: var(--text); }
+  .cardChip { display: none; }
+  .cardNum { font-size: 15px; }
+  .cardBottom { font-size: 9px; color: var(--text-3); }
+  .artRight { align-items: flex-end; gap: 6px; }
+  .currencyTile {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: var(--ink);
+    color: var(--text-inverse);
+    font-size: 15px;
+  }
+  .bars { height: 52px; gap: 5px; }
+  .bars i { width: 12px; }
+  .bars i:nth-child(-n + 3) { display: none; }
+  .bars i { background: var(--brand) !important; }
+
+  .h1 {
+    margin-top: auto;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -.02em;
+  }
+  .h1 br { display: none; }
+
+  .accentDash {
+    display: block;
+    width: 22px;
+    height: 3px;
+    background: var(--accent);
+    margin-top: 18px;
+  }
+
+  .mobileCta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    margin-top: 28px;
+  }
+  .copy { display: none; }
+
+  /* второй шаг: форма входа */
+  .page[data-step='promo'] .auth { display: none; }
+  .page[data-step='auth'] .promo { display: none; }
+  .auth {
+    padding: 12px 16px 24px;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 100dvh;
+  }
+  .mobileBack {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-2);
+    margin-bottom: 18px;
+  }
+  .form { width: 100%; max-width: none; gap: 16px; }
+  .formTitle { font-size: 22px; }
+  .formLead { font-size: 12.5px; margin-top: 6px; }
+  .input { height: 48px; }
+  .hintRow { flex-direction: column; gap: 8px; font-size: 11.5px; }
+}

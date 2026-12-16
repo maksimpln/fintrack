@@ -1,0 +1,40 @@
+.wrap { position: relative; width: 100%; }
+
+.trigger {
+  width: 100%; display: flex; align-items: center; gap: 10px;
+  border: 1px solid var(--border-2); background: var(--surface); color: var(--ink);
+  text-align: left; cursor: pointer; padding: 0 12px;
+  transition: border-color .12s ease, background .12s ease;
+}
+.trigger:hover { background: #FCFCFC; }
+.trigger:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.trigger:disabled { color: var(--text-3); cursor: not-allowed; background: var(--surface-2); }
+
+.sm { height: 34px; font-size: 12px; padding: 0 9px; gap: 8px; }
+.md { height: 46px; font-size: 13px; }
+.lg { height: 50px; font-size: 13.5px; padding: 0 14px; }
+
+.value { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.triggerHint { font-size: 11.5px; color: var(--text-2); white-space: nowrap; }
+.triggerTrail { font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chev { color: var(--text-3); flex: 0 0 auto; }
+
+.popup {
+  position: fixed; z-index: 120; margin: 0; padding: 4px; list-style: none;
+  background: var(--surface); border: 1px solid var(--border-2);
+  box-shadow: 0 14px 32px rgba(24, 24, 27, .14); max-height: 288px; overflow: auto;
+}
+
+.option {
+  display: flex; align-items: center; gap: 10px; padding: 9px 10px;
+  font-size: 13px; cursor: pointer; color: var(--ink);
+}
+.optionActive { background: var(--surface-2); }
+.optionMain { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.optionLabel { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.optionHint { font-size: 11.5px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.optionTrail { font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--text-2); }
+.check { color: var(--accent); flex: 0 0 auto; }
+
+@media (prefers-reduced-motion: reduce) { .trigger { transition: none; } }

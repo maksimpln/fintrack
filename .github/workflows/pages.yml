@@ -39,6 +39,8 @@ jobs:
         working-directory: frontend
         env:
           VITE_BASE: /fintrack/
+          # Данные живут в моках браузера, сетевых адресов в сборке нет.
+          VITE_MOCK: '1'
         run: npm run build
 
       # Pages не умеет переписывать маршруты на index.html: роль фолбэка играет 404.html.
